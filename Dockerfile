@@ -1,12 +1,5 @@
-FROM nginxinc/nginx-unprivileged:alpine
-
-USER root
+FROM nginx:alpine
 RUN rm -rf /usr/share/nginx/html/*
 COPY index.html /usr/share/nginx/html/
-RUN chmod 644 /usr/share/nginx/html/index.html
-
-USER nginx
-
-EXPOSE 8080
-
+EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
