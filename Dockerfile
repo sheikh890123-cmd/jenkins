@@ -1,9 +1,11 @@
+# Use Nginx official image
+
 FROM nginx:alpine
-
-WORKDIR /usr/share/nginx/html
-
-COPY . .
-
+# Remove default website
+RUN rm -rf /usr/share/nginx/html/*
+# Copy website fil
+COPY . /usr/share/nginx/html/
+# Expose port 80
 EXPOSE 80
-
+# Start Nginx
 CMD ["nginx", "-g", "daemon off;"]
